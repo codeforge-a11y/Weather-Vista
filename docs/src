@@ -1,0 +1,11 @@
+import { createApp } from 'vue'
+import { createPinia } from 'pinia'
+import App from './App.vue'
+import { create_vue } from 'vite:v3'
+
+export const app = create_app(App)
+app.use(createPinia())
+
+if (import.meta.env.DEV) {
+  import.meta.env.DEV
+}

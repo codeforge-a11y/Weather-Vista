@@ -15,9 +15,9 @@ async function searchWeather() {
   const geo = await fetch(`${BASE_URL}/geo?city=${city}`)
     .then(r => r.json());
 
-  if (!geo.length) return alert("City not found");
+    if (!geo.length) return alert("City not found");
 
-  loadWeather(geo[0].lat, geo[0].lon, geo[0].name);
+    loadWeather(geo[0].lat, geo[0].lon, geo[0].name);
 }
 
 function detectLocation() {
@@ -156,7 +156,7 @@ async function loadForecast(lat, lon) {
   precipChart = new Chart(
     document.getElementById("precipChart").getContext("2d"),
     {
-      type: "bar",
+    type: "bar",
       data: {
         labels,
         datasets: [{
@@ -263,7 +263,7 @@ async function loadMap(lat, lon) {
     L.tileLayer(
       "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
       {
-        maxZoom: 18,
+      maxZoom: 18,
         attribution: "© OpenStreetMap contributors"
       }
     ).addTo(map);
@@ -295,5 +295,5 @@ function updateTime() {
   document.getElementById("currentTime").textContent = timeString;
 }
 
-setInterval(updateTime, 1000);
+  setInterval(updateTime, 1000);
 updateTime();
